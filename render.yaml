@@ -1,0 +1,17 @@
+# One-click deploy: https://render.com/deploy?repo=https://github.com/PriyanshiSingh19/securevault
+# Free plan: 0.1 CPU / 512 MB, sleeps when idle, and the disk is ephemeral: treat it as a DEMO
+# (accounts reset on redeploy). Don't store real passwords on a free demo instance.
+services:
+  - type: web
+    name: securevault
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: SECUREVAULT_SERVER_SECRET   # keeps TOTP-at-rest encryption stable across restarts
+        generateValue: true
+      - key: SECUREVAULT_HSTS            # Render serves HTTPS
+        value: "1"
+      - key: SECUREVAULT_ARGON2_MEMORY_KIB  # 32 MiB: fits the 512 MB free instance comfortably
+        value: "32768"

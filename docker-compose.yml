@@ -1,0 +1,15 @@
+services:
+  securevault:
+    build: .
+    image: securevault:2.0.0
+    ports:
+      - "8000:8000"
+    environment:
+      SECUREVAULT_DB_PATH: /srv/data/vault.db
+      SECUREVAULT_SECRET_PATH: /srv/data/server.key
+    volumes:
+      - vault-data:/srv/data
+    restart: unless-stopped
+
+volumes:
+  vault-data:
